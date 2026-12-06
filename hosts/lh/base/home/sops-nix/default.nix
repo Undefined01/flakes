@@ -14,7 +14,7 @@
     enable = lib.mkEnableOption "Enable sops-nix.";
   };
 
-  config = {
+  config = lib.mkIf config.custom.home.stacks.base.sops.enable {
     sops = {
       age.sshKeyPaths = lib.mkDefault [ "${config.home.homeDirectory}/.ssh/id_ed25519" ];
     };

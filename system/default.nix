@@ -9,11 +9,12 @@
   imports = [
     ./base
     ./commandline
-    ./desktop
   ]
   ++ lib.optionals isLinux [
     ./hardware
     ./impermanence
   ]
-  ++ lib.optionals isDarwin [ ./homebrew ];
+  ++ lib.optionals isDarwin [
+    ./homebrew
+  ];
 }

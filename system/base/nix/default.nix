@@ -75,7 +75,7 @@
     nixpkgs = {
       config.allowUnfree = true;
       hostPlatform = hostMeta.platform;
-      overlays = builtins.attrValues (import (lib.custom.fromFlakeRoot "overlays") { inherit inputs; });
+      overlays = builtins.attrValues inputs.self.overlays;
     };
   };
 }

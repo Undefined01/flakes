@@ -13,6 +13,11 @@
   ];
 
   custom.system.profiles.commandline.enable = true;
+  custom.system.stacks.hardware.graphics.enable = true;
+  custom.system.stacks.base.font.enable = false;
+
+  # Local WSL dev machine: keep passwordless sudo (servers default to requiring a password)
+  security.sudo.wheelNeedsPassword = false;
 
   custom.system.users.${hostMeta.username} = {
     name = hostMeta.username;
@@ -21,6 +26,8 @@
     ];
     homeConfiguration = ./home.nix;
   };
+
+  users.users.${hostMeta.username}.uid = 1001;
 
   wsl.enable = true;
   wsl.defaultUser = hostMeta.username;

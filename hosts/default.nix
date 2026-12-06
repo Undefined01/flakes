@@ -1,13 +1,13 @@
 {
   inputs,
   lib,
+  customLib,
 }:
 
 let
   inherit (lib)
     concatMapAttrs
     optionalAttrs
-    concatStringsSep
     hasSuffix
     filterAttrs
     mapAttrs
@@ -25,6 +25,7 @@ let
       mapFn path attr
     else
       attr |> concatMapAttrs (name: value: flatMapRecursive (args // { path = path ++ [ name ]; }) value);
+
   processDirRecursive =
     {
       stopFn ? (path: type: false),
@@ -34,7 +35,6 @@ let
     builtins.readDir directory
     |> concatMapAttrs (
       name: type:
-      # for each directory entry
       let
         path = directory + "/${name}";
         stop = stopFn path type;
@@ -48,12 +48,12 @@ let
           )
         );
         final = current // recursive;
-        isEmpty = final == { };
       in
       optionalAttrs (final != { }) {
         "${name}" = final;
       }
     );
+
   hosts =
     processDirRecursive {
       directory = ./.;
@@ -73,8 +73,7 @@ let
     builder: meta:
     builder {
       specialArgs = {
-        inherit lib;
-        inherit inputs;
+        inherit inputs customLib;
         hostMeta = meta;
         isLinux = hasSuffix "-linux" meta.platform;
         isDarwin = hasSuffix "-darwin" meta.platform;
@@ -90,9 +89,8 @@ let
     meta:
     inputs.home-manager.lib.homeManagerConfiguration {
       pkgs = inputs.nixpkgs.legacyPackages.${meta.platform};
-      lib = lib;
       extraSpecialArgs = {
-        inherit inputs;
+        inherit inputs customLib;
         hostMeta = meta;
         isLinux = hasSuffix "-linux" meta.platform;
         isDarwin = hasSuffix "-darwin" meta.platform;

@@ -11,7 +11,8 @@
           "invalid users" = [ "root" ];
           "passwd program" = "/run/wrappers/bin/passwd %u";
           "guest account" = "nobody";
-          "hosts allow" = "0.0.0.0/0";
+          "hosts allow" = "127.0.0.1 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16";
+          "hosts deny" = "0.0.0.0/0";
         };
         home = {
           browseable = "yes";

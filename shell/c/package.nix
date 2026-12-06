@@ -1,6 +1,4 @@
-{
-  pkgs ? import <nixpkgs> { system = "aarch64-darwin"; },
-}:
+{ pkgs }:
 
 pkgs.mkShell {
   buildInputs = with pkgs; [

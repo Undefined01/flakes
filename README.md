@@ -112,7 +112,7 @@ You can configure a new host by copying an existing host under `hosts/`.
 
 - [x] In fish, the recommended wrapper for yazi uses `builtin cd`, which does not trigger the recording of directory history.
 
-    Current fix: override the generated wrapper in [home/modules/commandline/yazi/default.nix](home/modules/commandline/yazi/default.nix), and switch to plain `cd` after reading `--cwd-file`.
+    Current fix: override the generated wrapper in [home/commandline/yazi/default.nix](home/commandline/yazi/default.nix), and switch to plain `cd` after reading `--cwd-file`.
 
     References: [home-manager yazi module source](https://github.com/nix-community/home-manager/blob/0d02ec1d0a05f88ef9e74b516842900c41f0f2fe/modules/programs/yazi.nix#L235), [issue #2859](https://github.com/sxyazi/yazi/issues/2859).
 
@@ -199,10 +199,12 @@ Templates:
     nix eval --json .#darwinConfigurations.darwin.config.home-manager.users.han.home.mutableFileInternal.taskPayload | tee /tmp/payload.json
     nix run github:Undefined01/mutable-home-files -- --task-file /tmp/payload.json
     ```
-- Visualize the Nix store:
+- Visualize the Nix store and diff generations:
     ```
     nix run github:utdemir/nix-tree
     nix shell nixpkgs#{bash,graphviz,nix-du} -c bash -c 'nix-du | dot -Tpng > store.png'
+    nix run nixpkgs#nvd -- diff /run/current-system ./result
+    nh os switch . -- --submodules
     ```
 - Build an ISO image:
     ```
