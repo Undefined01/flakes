@@ -5,12 +5,7 @@
     lib.mkIf
       (
         config.custom.home.stacks.commandline.git.enable
-        && (
-          let
-            variant = config.custom.home.stacks.commandline.git.ui;
-          in
-          variant == "gitui" || variant == "both"
-        )
+        && config.custom.home.stacks.commandline.git.ui == "gitui"
       )
       {
         programs.gitui = {

@@ -11,9 +11,7 @@
   };
 
   config = lib.mkIf config.custom.home.stacks.commandline.fd.enable {
-    home.packages = with pkgs; [
-      fd
-    ];
+    programs.fd.enable = true;
 
     programs.fzf = {
       defaultCommand = "fd --type f --hidden --follow --exclude .git";

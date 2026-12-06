@@ -7,7 +7,8 @@
     ../base/system
   ];
 
-  custom.system.profiles.desktop.enable = true;
+  custom.system.profiles.commandline.enable = true;
+  custom.system.stacks.hardware.graphics.enable = true;
 
   custom.system.users.${hostMeta.username} = {
     name = hostMeta.username;

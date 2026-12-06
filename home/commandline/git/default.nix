@@ -7,12 +7,12 @@
 
 let
   inherit (lib) mkDefault mkOption types;
-  cfg = config.customize.git;
+  cfg = config.custom.home.stacks.commandline.git;
 
   difftCommand = "${lib.getExe pkgs.difftastic}";
 in
 {
-  options.customize.git = {
+  options.custom.home.stacks.commandline.git = {
     signing = {
       enable = mkOption {
         type = types.bool;
@@ -29,7 +29,7 @@ in
     };
   };
 
-  config = lib.mkIf config.custom.home.stacks.commandline.git.enable {
+  config = lib.mkIf cfg.enable {
     programs.git = {
       enable = true;
 
@@ -78,6 +78,14 @@ in
       enable = true;
       git.enable = false;
     };
-    programs.gpg.enable = true;
+
+    programs.delta = {
+      enable = true;
+      enableGitIntegration = true;
+      options = {
+        navigate = true;
+        side-by-side = true;
+      };
+    };
   };
 }

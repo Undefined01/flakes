@@ -28,7 +28,6 @@ in
       type = types.listOf types.package;
       default = with pkgs; [
         git
-        vim
         wget
         curl
       ];

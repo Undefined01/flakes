@@ -1,18 +1,21 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  programs.vscode.profiles.default = {
-    extensions = with pkgs.pkgs.vscode-marketplace; [
-      xaver.clang-format
-    ];
+  config = lib.mkIf config.custom.home.stacks.desktop.vscode.enable {
+    programs.vscode.profiles.default = {
+      extensions = with pkgs.vscode-marketplace; [
+        xaver.clang-format
+      ];
 
-    userSettings = {
-      clang-format = {
-        style = "{ BasedOnStyle: Google, IndentWidth: 4, IndentCaseLabels: false, AllowShortBlocksOnASingleLine: true, AllowShortIfStatementsOnASingleLine: true }";
-
-        language = {
-          "csharp.style" = "Microsoft";
-        };
+      userSettings = {
+        "clang-format.style" =
+          "{ BasedOnStyle: Google, IndentWidth: 4, IndentCaseLabels: false, AllowShortBlocksOnASingleLine: true, AllowShortIfStatementsOnASingleLine: true }";
+        "clang-format.language.csharp.style" = "Microsoft";
       };
     };
   };

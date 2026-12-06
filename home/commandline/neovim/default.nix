@@ -10,6 +10,8 @@
     programs.neovim = {
       enable = true;
       defaultEditor = config.custom.home.stacks.commandline.neovim.defaultEditor;
+      viAlias = true;
+      vimAlias = true;
 
       withRuby = false;
       withPython3 = false;

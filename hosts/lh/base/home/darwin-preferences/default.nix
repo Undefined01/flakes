@@ -170,26 +170,30 @@
       };
 
       # Disable the command+space shortcut for spotlight
-      "64" = {
-        enabled = 0;
-        value = {
-          parameters = [
-            32
-            49
-            1048576
-          ];
-          type = "standard";
-        };
-      };
-      "65" = {
-        enabled = 0;
-        value = {
-          parameters = [
-            32
-            49
-            1572864
-          ];
-          type = "standard";
+      "com.apple.symbolichotkeys" = {
+        AppleSymbolicHotKeys = {
+          "64" = {
+            enabled = 0;
+            value = {
+              parameters = [
+                32
+                49
+                1048576
+              ];
+              type = "standard";
+            };
+          };
+          "65" = {
+            enabled = 0;
+            value = {
+              parameters = [
+                32
+                49
+                1572864
+              ];
+              type = "standard";
+            };
+          };
         };
       };
 

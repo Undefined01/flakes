@@ -30,6 +30,6 @@
     custom.home.profiles.commandline.enable = lib.mkDefault true;
     custom.home.stacks.base.sops.enable = lib.mkDefault true;
 
-    customize.git.signing.enable = lib.mkDefault true;
+    custom.home.stacks.commandline.git.signing.enable = lib.mkDefault true;
   };
 }

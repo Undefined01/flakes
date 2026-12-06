@@ -2,7 +2,7 @@ curl -fsSL https://install.determinate.systems/nix | sh -s -- install --prefer-u
 . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 nix registry add nixpkgs https://mirrors.ustc.edu.cn/nix-channels/nixos-26.05/nixexprs.tar.xz
 
-cat /etc/nix/nix.custom.conf <<EOF
+cat <<EOF | sudo tee /etc/nix/nix.custom.conf >/dev/null
 extra-experimental-features = nix-command flakes pipe-operators
 trusted-users = root @admin @sudo @wheel
 substituters = https://mirrors.ustc.edu.cn/nix-channels/store https://cache.nixos.org/ https://nix-community.cachix.org https://undefined01.cachix.org

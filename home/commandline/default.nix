@@ -18,7 +18,6 @@ in
   imports = [
     ./nix-index
     ./git
-    ./lazygit
     ./gitui
     ./ssh
     ./bash
@@ -28,7 +27,6 @@ in
     ./eza
     ./bat
     ./ls-or-cat
-    ./lsd
     ./bottom
     ./zoxide
     ./fd
@@ -39,12 +37,11 @@ in
     ./uv
     ./direnv
     ./neovim
-    ./vim
     ./lsp
-    ./rclone
     ./codex
     ./claudecode
-    ./gpg-agent
+    ./agy
+    ./pi
   ];
 
   options.custom.home = {
@@ -62,18 +59,16 @@ in
           unzip
           p7zip
           zstd
-          vim
 
-          gnupg
           openssl
           age
 
           dust
+          duf
           ripgrep
           jq
           sd
           tokei
-          difftastic
 
           zellij
           osc
@@ -87,7 +82,6 @@ in
         variant = mkOption {
           type = types.enum [
             "neovim"
-            "vim"
             "none"
           ];
           default = "none";
@@ -100,12 +94,10 @@ in
         enable = mkEnableOption "Enable git configuration.";
         ui = mkOption {
           type = types.enum [
-            "lazygit"
             "gitui"
-            "both"
             "none"
           ];
-          default = "both";
+          default = "gitui";
           description = "Preferred git UI.";
         };
         diff = mkOption {
@@ -116,7 +108,6 @@ in
           default = "difftastic";
           description = "Preferred git diff backend.";
         };
-        fzf.enable = mkEnableOption "Enable git-related fzf integration.";
       };
     };
   };
@@ -137,9 +128,11 @@ in
       custom.home.stacks.commandline.shell.starship.enable = mkDefault true;
 
       custom.home.stacks.commandline.git.enable = mkDefault true;
-      custom.home.stacks.commandline.git.ui = mkDefault "both";
+      custom.home.stacks.commandline.git.ui = mkDefault "gitui";
       custom.home.stacks.commandline.git.diff = mkDefault "difftastic";
-      custom.home.stacks.commandline.git.fzf.enable = mkDefault true;
+      custom.home.stacks.commandline.git.difftastic.enable = mkDefault (
+        cfg.stacks.commandline.git.diff == "difftastic"
+      );
 
       custom.home.stacks.commandline.editor.variant = mkDefault "neovim";
       custom.home.stacks.commandline.editor.lsp.enable = mkDefault true;
@@ -150,19 +143,10 @@ in
       custom.home.stacks.commandline.neovim.defaultEditor = mkDefault (
         cfg.stacks.commandline.editor.variant == "neovim"
       );
-      custom.home.stacks.commandline.vim.enable = mkDefault (
-        cfg.stacks.commandline.editor.variant == "vim"
-      );
-      custom.home.stacks.commandline.vim.defaultEditor = mkDefault (
-        cfg.stacks.commandline.editor.variant == "vim"
-      );
-
-      customize.git.difftastic.enable = mkDefault (cfg.stacks.commandline.git.diff == "difftastic");
 
       custom.home.stacks.commandline.bat.enable = mkDefault true;
       custom.home.stacks.commandline.eza.enable = mkDefault true;
       custom.home.stacks.commandline.lsOrCat.enable = mkDefault true;
-      custom.home.stacks.commandline.lsd.enable = mkDefault false;
       custom.home.stacks.commandline.bottom.enable = mkDefault true;
       custom.home.stacks.commandline.zoxide.enable = mkDefault true;
       custom.home.stacks.commandline.fd.enable = mkDefault true;
@@ -172,10 +156,12 @@ in
       custom.home.stacks.commandline.yazi.enable = mkDefault true;
       custom.home.stacks.commandline.uv.enable = mkDefault true;
       custom.home.stacks.commandline.direnv.enable = mkDefault true;
-      custom.home.stacks.commandline.rclone.enable = mkDefault true;
       custom.home.stacks.commandline.codex.enable = mkDefault true;
       custom.home.stacks.commandline.claudecode.enable = mkDefault true;
-      custom.home.stacks.commandline.gpgAgent.enable = mkDefault true;
+      custom.home.stacks.commandline.agy.enable = mkDefault true;
+      custom.home.stacks.commandline.pi.enable = mkDefault true;
+
+      programs.nh.enable = mkDefault true;
 
       home.packages = cfg.profiles.commandline.packages;
     };

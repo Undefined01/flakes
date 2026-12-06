@@ -12,9 +12,7 @@
   ];
 
   config = lib.mkIf config.custom.home.stacks.base.enable {
-    nixpkgs.overlays = builtins.attrValues (
-      import (lib.custom.fromFlakeRoot "overlays") { inherit inputs; }
-    );
+    nixpkgs.overlays = builtins.attrValues inputs.self.overlays;
     nixpkgs.config = import ./nixpkgs-config.nix;
     xdg.configFile."nixpkgs/config.nix".source = ./nixpkgs-config.nix;
 

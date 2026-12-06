@@ -55,7 +55,8 @@ in
       custom.home.stacks.desktop.vscode.enable = mkDefault true;
       custom.home.stacks.desktop.firefox.enable = mkDefault true;
       custom.home.stacks.desktop.thunderbird.enable = mkDefault true;
-      custom.home.stacks.desktop.zotero.enable = mkDefault true;
+      # Temporarily disabled for https://github.com/NixOS/nixpkgs/pull/572466
+      custom.home.stacks.desktop.zotero.enable = mkDefault false;
 
       custom.home.stacks.desktop.input.enable = mkDefault true;
 

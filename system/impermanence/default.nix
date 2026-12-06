@@ -10,6 +10,8 @@
     inputs.impermanence.nixosModules.impermanence
   ];
 
+  options.custom.system.stacks.impermanence.enable = lib.mkEnableOption "Enable impermanence.";
+
   config = lib.mkIf config.custom.system.stacks.impermanence.enable {
     environment = {
       persistence."/nix/persist" = {

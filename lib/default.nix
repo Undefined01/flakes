@@ -9,7 +9,7 @@ rec {
     if lib.isString path then
       lib.path.append flakeRoot path
     else
-      throw "lib.custom.fromFlakeRoot: expected a string, got: ${lib.typeOf path}"
+      throw "customLib.fromFlakeRoot: expected a string, got: ${lib.typeOf path}"
   );
 
   # Recursively imports nix files from a directory as an attrset of packages.

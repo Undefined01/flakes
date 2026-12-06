@@ -4,14 +4,15 @@
   config = lib.mkIf config.custom.system.stacks.service.ssh.enable {
     services.openssh = {
       enable = true;
+      openFirewall = true;
       settings = {
-        PasswordAuthentication = true;
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
         PermitRootLogin = "no";
+        X11Forwarding = false;
+        ClientAliveInterval = 30;
+        ClientAliveCountMax = 10;
       };
-      extraConfig = ''
-        ClientAliveInterval 30
-        ClientAliveCountMax 60
-      '';
     };
     services.fail2ban.enable = true;
   };

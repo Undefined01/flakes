@@ -151,11 +151,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1796459185,
-        "narHash": "sha256-QJbaIjNaEI7q8FiVVg4eQcM0rYOMtAJuhTBl5tg69YY=",
+        "lastModified": 1796491015,
+        "narHash": "sha256-yzdinEd/CBgqKsnUFhJ5G25sOMKgzGOPAdr4tIomEkg=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "af4c10bd000660b18985700bf76fb555fe148de5",
+        "rev": "b6570f9792c15ab5601cc5d952efd53316c15958",
         "type": "github"
       },
       "original": {
@@ -167,11 +167,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1796460119,
-        "narHash": "sha256-hAdcZIOh0B7XV4H1u/KoOV53MGr6IX3HmnLyg78uZcI=",
+        "lastModified": 1796493748,
+        "narHash": "sha256-9Zad0K99RycTHDxMCTU1PaS+lUeO+k2RWvSxbxbafDA=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "09d5f996cd3924315bc9211a8770f350aaa94028",
+        "rev": "730adfde883b84ffa5e00a46bfae2cc1cb601659",
         "type": "github"
       },
       "original": {
@@ -242,6 +242,26 @@
         "type": "github"
       }
     },
+    "nix-index-database": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796022594,
+        "narHash": "sha256-Qe8pt4CGwko+PM9q69RPUXo2SzxUH7IRA0hUMj6rzn4=",
+        "owner": "nix-community",
+        "repo": "nix-index-database",
+        "rev": "dc814325a5da6712f1eaa5f99cfa5f9ce4aa3cb5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nix-index-database",
+        "type": "github"
+      }
+    },
     "nix-vscode-extensions": {
       "inputs": {
         "nixpkgs": [
@@ -299,22 +319,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-unstable": {
-      "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nur": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -323,11 +327,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796460613,
-        "narHash": "sha256-zQjz3G3ZOBoCTHV4IZj11+TcS3DEgTi1+mxOvAUqgVY=",
+        "lastModified": 1796494071,
+        "narHash": "sha256-rCjcB9u059AH/TSQj8uplhKZ4JpzUuMR6FTJjeM4uEA=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "8f2a5d0e6e3317d0227c99119b94324ae12fd8e3",
+        "rev": "27b6e6160555b6101619a56f3f9b8e9d979f6c46",
         "type": "github"
       },
       "original": {
@@ -347,10 +351,10 @@
         "impermanence": "impermanence",
         "mutable-home-files": "mutable-home-files",
         "nix-homebrew": "nix-homebrew",
+        "nix-index-database": "nix-index-database",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-unstable": "nixpkgs-unstable",
         "nur": "nur",
         "sops-nix": "sops-nix"
       }
