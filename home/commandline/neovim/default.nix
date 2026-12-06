@@ -17,8 +17,11 @@
       withPython3 = false;
     };
 
-    xdg.configFile.nvim = lib.mkIf (builtins.pathExists ./nvim-config) {
-      source = ./nvim-config;
+    xdg.configFile = lib.mkIf (builtins.pathExists ./nvim-config) {
+      nvim.source = ./nvim-config;
+      # Prevent Home Manager's programs.neovim from also generating nvim/init.lua
+      # (which collides with the nvim directory symlink and fails home-manager-files on Darwin).
+      "nvim/init.lua".enable = lib.mkForce false;
     };
   };
 }
