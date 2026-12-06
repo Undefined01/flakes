@@ -12,6 +12,7 @@
       enable = true;
       enableTransience = true;
       settings = {
+        add_newline = false;
         cmd_duration = {
           disabled = false;
           min_time = 500;
@@ -128,44 +129,13 @@
       };
     };
 
-    # Transient prompt in fish
-    programs.fish.interactiveShellInit = ''
+    # Transient prompt in fish: re-render with updated $time when pressing Enter.
+    # Use STARSHIP_SHELL=sh so starship does not emit the fish-specific leading `\e[J`
+    # (clear-to-end-of-screen), and forward $argv directly from starship's fish_prompt
+    # so previous status, pipestatus, cmd_duration, and jobs are preserved.
+    programs.fish.interactiveShellInit = lib.mkIf config.programs.fish.enable ''
       function starship_transient_prompt_func
-          switch "$fish_key_bindings"
-              case fish_hybrid_key_bindings fish_vi_key_bindings
-                  set STARSHIP_KEYMAP "$fish_bind_mode"
-              case '*'
-                  set STARSHIP_KEYMAP insert
-          end
-          set STARSHIP_CMD_PIPESTATUS $pipestatus
-          set STARSHIP_CMD_STATUS $status
-          # Account for changes in variable name between v2.7 and v3.0
-          set STARSHIP_DURATION "$CMD_DURATION$cmd_duration"
-          set STARSHIP_JOBS (count (jobs -p))
-
-          # `starship prompt` will print a ESC[J character at the start of the prompt,
-          # which cleans the screen from cursor to end.
-          # This is a workaround for a fish rendering bug and is hard-coded.
-          # ```
-          # // A workaround for a fish bug (see #739,#279). Applying it to all shells
-          # // breaks things (see #808,#824,#834). Should only be printed in fish.
-          # if Shell::Fish == context.shell && context.target == Target::Main {
-          #     buf.push_str("\x1b[J"); // An ASCII control code to clear screen
-          # }
-          # ```
-          # Hence, in transient prompt, we need to remove the ESC[J character.
-          starship prompt --terminal-width="$COLUMNS" \
-            --status=$STARSHIP_CMD_STATUS --pipestatus="$STARSHIP_CMD_PIPESTATUS" \
-            --keymap=$STARSHIP_KEYMAP --cmd-duration=$STARSHIP_DURATION \
-            --jobs=$STARSHIP_JOBS \
-            | string replace -r '^\e\[J' '''
-
-          # starship module directory
-          # starship module status
-          # starship module cmd_duration
-          # starship module time
-          # starship module line_break
-          # starship module character
+          STARSHIP_SHELL=sh starship prompt $argv
       end
     '';
   };
