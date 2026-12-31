@@ -34,7 +34,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sparkle";
-  version = "1.26.11";
+  version = "1.26.12";
 
   src =
     let
@@ -51,10 +51,10 @@ stdenv.mkDerivation (finalAttrs: {
     fetchurl {
       url = "https://github.com/xishang0128/sparkle/releases/download/${finalAttrs.version}/${asset}";
       hash = selectSystem {
-        x86_64-linux = "sha256-8/p55AoUPtyqWbXhIDbqNwKnUZ9TDDHaUZ3PlJaL4TI=";
-        aarch64-linux = "sha256-BJROSIKa1ZuxDrGjOaKnicP87Y0a/MxAe6x9uhEHAzI=";
-        x86_64-darwin = "sha256-gcA8Q12VcF8wApEh7cyOUfxDn0lWQV/UQtKXJ+CVLgQ=";
-        aarch64-darwin = "sha256-rBJ4rtrMcGux7Dt5RAdi/3TH9rKhGBTTaR4OhzqYD4w=";
+        x86_64-linux = "sha256-sAusICeqB3u9ujegDeGjwl3xeETiANJU1GQndfnAxKc=";
+        aarch64-linux = "sha256-8YsnPl5cf0CGlJZQn7+V7fgWMfN1SG2LBfnMp8NR+E0=";
+        x86_64-darwin = "sha256-g5sTPueTZPoST2KEdfB/ZbtJS6PNG8LRwkGSs35qaIA=";
+        aarch64-darwin = "sha256-SIEHE8w1JmVySCWDTEyTNuVjpbFEKmyNW7WUTU34Ip8=";
       };
     };
 
